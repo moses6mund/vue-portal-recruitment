@@ -8,7 +8,7 @@ const route = useRoute()
 function isTokenExpired(token) {
   try {
     const payload = JSON.parse(atob(token.split('.')[1])) // method atob(...) is used for base64, token.split('.') its split the payload ['header','payload','signature'] and  [1] grab the the payload
-    console.log(new Date(payload.exp * 1000))
+    
     return payload.exp * 1000 < Date.now() // timestamp comparison , never use the  'expired_in' from the response i.e duration
     
   } catch (e) {

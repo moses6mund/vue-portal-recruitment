@@ -1,13 +1,20 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import useAuth from '@/composables/auth'
+import usePosts from '@/composables/posts'
 
 const { logout} = useAuth()
 
 const log = async() => {
   await logout()
 }
+
+const { getPosts, posts } = usePosts()
+
+onMounted ( async() => {
+  await getPosts()
+})
 
 const sidebarOpen = ref(true)
 
@@ -145,23 +152,21 @@ const isAdmin = computed(() => props.roles === 'admin')
             <thead class="bg-gray-50">
               <tr>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Price</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Stock</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Posts</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Department</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Location</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Salary</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
               </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-200">
-              <tr>
-                <td class="px-6 py-4 whitespace-nowrap">1</td>
-                <td class="px-6 py-4 whitespace-nowrap">Laptop</td>
-                <td class="px-6 py-4 whitespace-nowrap">$1200</td>
-                <td class="px-6 py-4 whitespace-nowrap">10</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 whitespace-nowrap">2</td>
-                <td class="px-6 py-4 whitespace-nowrap">Mouse</td>
-                <td class="px-6 py-4 whitespace-nowrap">$25</td>
-                <td class="px-6 py-4 whitespace-nowrap">50</td>
+              <tr v-for = "(post,index) in posts" :key = "post.id">
+                <td class="px-6 py-4 whitespace-nowrap">{{index+1}}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{post.title}}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{post.department}}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{post.location}}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{post.salary}}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{post.status}}</td>
               </tr>
             </tbody>
           </table>

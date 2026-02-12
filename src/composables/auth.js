@@ -47,18 +47,11 @@ export default function useAuth() {
       router.push('/dashboard')
 
     } catch (error) {
-      if (error.response) {
-        if (error.response.status === 422) {
-          errors.value = error.response.data.errors
-        } else if (error.response.status === 401) {
-          errors.value = error.response.data.error
-        } else {
-          console.error("Login error:", error.response.data)
+       if (error.response?.status === 401) {
+          throw new Error(error.response.data.message)
         }
-      } else {
-        console.error("Network or CORS error:", error)
-      }
-    }
+        throw error
+          }
   }
 
   const logout = async () => {
